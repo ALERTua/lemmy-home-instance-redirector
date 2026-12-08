@@ -24,3 +24,12 @@ jobs:
       - run: npm run check-version
       - run: npm run lint
       - run: npm run build
+
+  dependabot-merge:
+    # merges a patch or minor update of Dependabot after the lint and the build pass
+    needs: lint
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    uses: ALERTua/ci-workflows/.github/workflows/dependabot-merge.yml@v4.3.0
+    permissions:
+      contents: write # merge of the pull request
+      pull-requests: write # merge of the pull request
